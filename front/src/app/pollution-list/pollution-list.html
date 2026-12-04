@@ -78,6 +78,7 @@
                 </td>
                 <td class="col-lieu">{{ p.lieu }}</td>
                 <td class="row-actions">
+                  <app-favorite-toggle [pollution]="p" />
                   @if (canDelete()) {
                     <button
                       type="button"

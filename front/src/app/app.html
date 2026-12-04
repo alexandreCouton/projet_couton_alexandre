@@ -62,4 +62,21 @@
       </span>
     </button>
   }
+
+  <div class="tray">
+    <a
+      class="tray-icon"
+      routerLink="/favoris"
+      routerLinkActive="active"
+      [attr.aria-label]="'Mes favoris (' + favoritesCount() + ')'"
+      [title]="'Mes favoris : ' + favoritesCount()"
+    >
+      <i class="pixelart-icons-font-heart icon" aria-hidden="true"></i>
+      @if (favoritesCount()) {
+        <span class="badge" aria-hidden="true">{{ favoritesCount() }}</span>
+      }
+    </a>
+  </div>
 </nav>
+
+<app-toast-outlet />
