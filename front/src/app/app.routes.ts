@@ -8,6 +8,11 @@ export const routes: Routes = [
     loadChildren: () => import('./pollution.routes').then((m) => m.POLLUTION_ROUTES),
   },
   {
+    path: 'favoris',
+    loadComponent: () => import('./favorites-page/favorites-page').then((m) => m.FavoritesPage),
+    title: 'Mes favoris',
+  },
+  {
     path: 'users',
     loadComponent: () => import('./user-list/user-list').then((m) => m.UserList),
     title: 'Utilisateurs',

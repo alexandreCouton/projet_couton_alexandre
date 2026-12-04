@@ -18,6 +18,7 @@ import { AuthState } from '../store/auth/auth.state';
 import { AppWindow } from '../shared/app-window/app-window';
 import { HighlightPollutionDirective } from '../shared/highlight-pollution.directive';
 import { ConfirmBox } from '../shared/confirm-box/confirm-box';
+import { FavoriteToggle } from '../shared/favorite-toggle/favorite-toggle';
 import { describeHttpError } from '../shared/http-error';
 import { PollutionLevelPipe } from '../shared/pollution-level.pipe';
 
@@ -39,6 +40,7 @@ function normalize(text: string): string {
     ConfirmBox,
     PollutionLevelPipe,
     HighlightPollutionDirective,
+    FavoriteToggle,
   ],
   templateUrl: './pollution-list.html',
   styleUrl: './pollution-list.css',

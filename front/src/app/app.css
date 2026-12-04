@@ -61,3 +61,46 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Zone de notification Win95, calée à droite */
+.tray {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 0 8px 0 6px;
+  box-shadow:
+    inset -1px -1px var(--light),
+    inset 1px 1px var(--mid);
+}
+.tray-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center start;
+  width: 30px;
+  height: 28px;
+  color: var(--dark);
+  text-decoration: none;
+}
+.tray-icon.active,
+.tray-icon:hover {
+  color: var(--error);
+}
+.tray-icon:focus-visible {
+  outline: 1px dotted var(--dark);
+}
+.badge {
+  position: absolute;
+  bottom: 1px;
+  right: 0;
+  min-width: 15px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  font-size: 15px;
+  line-height: 14px;
+  box-shadow: 1px 1px var(--dark);
+  text-align: center;
+  background: var(--error);
+  color: var(--light);
+}
