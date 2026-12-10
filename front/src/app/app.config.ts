@@ -7,12 +7,16 @@ import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import { mockApiInterceptor } from './mocks/mock-api.interceptor';
 import { AuthState } from './store/auth/auth.state';
+import { FavoritesState } from './store/favorites/favorites.state';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideStore([AuthState], withNgxsStoragePlugin({ keys: ['auth'] })),
+    provideStore(
+      [AuthState, FavoritesState],
+      withNgxsStoragePlugin({ keys: ['auth', 'favorites'] }),
+    ),
     provideHttpClient(withInterceptors(environment.mockApi ? [mockApiInterceptor] : [])),
   ],
 };

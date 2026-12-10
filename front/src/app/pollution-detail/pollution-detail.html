@@ -87,7 +87,8 @@
       <a class="btn" routerLink="/pollutions">
         <span class="btn-inner">&lt; Retour</span>
       </a>
-      @if (pollution.hasValue()) {
+      @if (current(); as p) {
+        <app-favorite-toggle [pollution]="p" [showText]="true" />
         @if (canDelete()) {
           <button type="button" class="btn" (click)="confirming.set(true)">
             <span class="btn-inner">Supprimer</span>
