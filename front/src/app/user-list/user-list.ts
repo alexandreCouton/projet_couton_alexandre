@@ -7,13 +7,15 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 import { User } from '../models/user.model';
 import { UserService } from '../services/user.service';
 import { AppWindow } from '../shared/app-window/app-window';
 import { ConfirmBox } from '../shared/confirm-box/confirm-box';
 import { describeHttpError } from '../shared/http-error';
+import { AuthState } from '../store/auth/auth.state';
 
 const NOT_FOUND = 'Utilisateur introuvable (il a peut-être été supprimé).';
 
@@ -27,7 +29,11 @@ const NOT_FOUND = 'Utilisateur introuvable (il a peut-être été supprimé).';
 })
 export class UserList {
   private readonly userService = inject(UserService);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+
+  /** L'API n'autorise chacun à supprimer que son propre compte. */
+  protected readonly currentUser = inject(Store).selectSignal(AuthState.user);
 
   protected readonly users = rxResource({
     stream: () => this.userService.getAll(),
@@ -61,7 +67,7 @@ export class UserList {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: () => this.users.update((list) => list.filter((u) => u.id !== user.id)),
+        next: () => this.router.navigateByUrl('/pollutions'),
         error: (err) => this.errorMessage.set(describeHttpError(err, 'la suppression', NOT_FOUND)),
       });
   }

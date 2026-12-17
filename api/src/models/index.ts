@@ -1,6 +1,7 @@
 import { Sequelize } from "sequelize";
 import { DATABASE_URL as connectionUrl } from "../config";
 import definePollutions, { PollutionModel } from "./pollutions.model";
+import defineRefreshTokens, { RefreshTokenModel } from "./refresh-tokens.model";
 import defineUsers, { UserModel } from "./users.model";
 
 const isLocalHost = connectionUrl.includes("localhost") || connectionUrl.includes("127.0.0.1");
@@ -29,13 +30,15 @@ export interface Database {
   sequelize: Sequelize;
   pollutions: PollutionModel;
   users: UserModel;
+  refreshTokens: RefreshTokenModel;
 }
 
 export const db: Database = {
   Sequelize,
   sequelize,
   pollutions: definePollutions(sequelize, Sequelize),
-  users: defineUsers(sequelize)
+  users: defineUsers(sequelize),
+  refreshTokens: defineRefreshTokens(sequelize)
 };
 
 export default db;

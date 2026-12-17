@@ -5,6 +5,7 @@ import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 import { provideStore } from '@ngxs/store';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
+import { authInterceptor } from './interceptors/auth.interceptor';
 import { mockApiInterceptor } from './mocks/mock-api.interceptor';
 import { AuthState } from './store/auth/auth.state';
 import { FavoritesState } from './store/favorites/favorites.state';
@@ -17,6 +18,8 @@ export const appConfig: ApplicationConfig = {
       [AuthState, FavoritesState],
       withNgxsStoragePlugin({ keys: ['auth', 'favorites'] }),
     ),
-    provideHttpClient(withInterceptors(environment.mockApi ? [mockApiInterceptor] : [])),
+    provideHttpClient(
+      withInterceptors([authInterceptor, ...(environment.mockApi ? [mockApiInterceptor] : [])]),
+    ),
   ],
 };

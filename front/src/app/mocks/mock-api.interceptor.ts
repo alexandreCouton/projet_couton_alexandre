@@ -8,7 +8,7 @@ import { mergeMap, Observable, of, throwError, timer } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { Pollution } from '../models/pollution.model';
-import { LoginRequest, SignupRequest, User } from '../models/user.model';
+import { LoginRequest, LoginResponse, SignupRequest, User } from '../models/user.model';
 
 const LATENCY_MS = 600;
 
@@ -87,8 +87,15 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
       return signup(req as HttpRequest<SignupRequest>);
     }
   }
-  if (req.method === 'POST' && path === '/users/login') {
-    return login(req as HttpRequest<LoginRequest>);
+  if (req.method === 'POST') {
+    switch (path) {
+      case '/auth/login':
+        return login(req as HttpRequest<LoginRequest>);
+      case '/auth/refresh':
+        return ok(req, { accessToken: 'mock-access-token' });
+      case '/auth/logout':
+        return ok(req, null, 204);
+    }
   }
   const userMatch = /^\/users\/(\d+)$/.exec(path);
   if (req.method === 'DELETE' && userMatch) {
@@ -133,10 +140,11 @@ function signup(req: HttpRequest<SignupRequest>): Observable<HttpResponse<User>>
   return of(new HttpResponse({ status: 201, url: req.url, body: user })).pipe(delay(LATENCY_MS));
 }
 
-/** Le mock ne conserve pas les mots de passe : seul le login est vérifié. */
-function login(req: HttpRequest<LoginRequest>): Observable<HttpResponse<User>> {
-  const user = users.find((u) => u.login === req.body?.login);
-  return user ? ok(req, user) : error(req, 401, 'Login ou mot de passe incorrect.');
+function login(req: HttpRequest<LoginRequest>): Observable<HttpResponse<LoginResponse>> {
+  const user = users.find((u) => u.email === req.body?.email);
+  return user
+    ? ok(req, { accessToken: 'mock-access-token', refreshToken: 'mock-refresh-token', user })
+    : error(req, 401, 'Email ou mot de passe incorrect.');
 }
 
 function deleteUser(req: HttpRequest<unknown>, id: number): Observable<HttpResponse<null>> {

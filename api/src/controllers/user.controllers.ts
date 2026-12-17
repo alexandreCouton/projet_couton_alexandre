@@ -4,7 +4,7 @@ import { UniqueConstraintError, ValidationError } from "sequelize";
 import { promisify } from "util";
 import db from "../models";
 import { UserInstance } from "../models/users.model";
-import { errorMessage, parseId } from "./helpers";
+import { errorMessage, isNonEmptyString, parseId } from "./helpers";
 
 const Users = db.users;
 
@@ -22,13 +22,13 @@ const hashPassword = async (password: string): Promise<string> => {
   return `${salt}:${hash.toString("hex")}`;
 };
 
-const verifyPassword = async (password: string, stored: string): Promise<boolean> => {
+export const verifyPassword = async (password: string, stored: string): Promise<boolean> => {
   const [salt, hash] = stored.split(":");
   const actual = await scryptAsync(password, salt, KEY_LENGTH);
   return timingSafeEqual(actual, Buffer.from(hash, "hex"));
 };
 
-const toPublic = ({ id, login, lastName, firstName, email }: UserInstance) => ({
+export const toPublic = ({ id, login, lastName, firstName, email }: UserInstance) => ({
   id,
   login,
   lastName,
@@ -36,8 +36,17 @@ const toPublic = ({ id, login, lastName, firstName, email }: UserInstance) => ({
   email
 });
 
-const isNonEmptyString = (value: unknown): value is string =>
-  typeof value === "string" && value.length > 0;
+const sendWriteError = (res: Response, err: unknown, action: string): void => {
+  if (err instanceof UniqueConstraintError) {
+    res.status(409).json({ message: "Ce login ou cet email est déjà utilisé." });
+  } else if (err instanceof ValidationError) {
+    res.status(400).json({ message: errorMessage(err) });
+  } else {
+    res.status(500).json({
+      message: `Erreur lors de ${action} de l'utilisateur: ` + errorMessage(err)
+    });
+  }
+};
 
 export const getAll = async (_req: Request, res: Response): Promise<void> => {
   try {
@@ -70,33 +79,24 @@ export const create = async (req: Request, res: Response): Promise<void> => {
     });
     res.status(201).json(toPublic(user));
   } catch (err: unknown) {
-    if (err instanceof UniqueConstraintError) {
-      res.status(409).json({ message: "Ce login ou cet email est déjà utilisé." });
-    } else if (err instanceof ValidationError) {
-      res.status(400).json({ message: errorMessage(err) });
-    } else {
-      res.status(500).json({
-        message: "Erreur lors de la création de l'utilisateur: " + errorMessage(err)
-      });
-    }
+    sendWriteError(res, err, "la création");
   }
 };
 
-export const login = async (req: Request, res: Response): Promise<void> => {
-  const { login: userLogin, password } = req.body;
-  if (!isNonEmptyString(userLogin) || !isNonEmptyString(password)) {
-    res.status(400).json({ message: "Le login et le mot de passe sont requis." });
-    return;
-  }
+/** Met à jour le profil (hors mot de passe). */
+export const update = async (req: Request, res: Response): Promise<void> => {
+  const id = parseId(req);
+  const { login, lastName, firstName, email } = req.body;
   try {
-    const user = await Users.findOne({ where: { login: userLogin } });
-    if (user && (await verifyPassword(password, user.password))) {
-      res.status(200).json(toPublic(user));
-    } else {
-      res.status(401).json({ message: "Login ou mot de passe incorrect." });
+    const user = await Users.findByPk(id);
+    if (!user) {
+      res.status(404).json({ message: `Aucun utilisateur trouvé avec l'id=${id}.` });
+      return;
     }
+    await user.update({ login, lastName, firstName, email });
+    res.status(200).json(toPublic(user));
   } catch (err: unknown) {
-    res.status(500).json({ message: "Erreur lors de la connexion: " + errorMessage(err) });
+    sendWriteError(res, err, "la modification");
   }
 };
 
@@ -105,6 +105,7 @@ export const remove = async (req: Request, res: Response): Promise<void> => {
   try {
     const deleted = await Users.destroy({ where: { id } });
     if (deleted) {
+      await db.refreshTokens.destroy({ where: { userId: id } });
       res.status(204).send();
     } else {
       res.status(404).json({ message: `Aucun utilisateur trouvé avec l'id=${id}.` });
@@ -116,4 +117,4 @@ export const remove = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export default { getAll, create, login, remove };
+export default { getAll, create, update, remove };

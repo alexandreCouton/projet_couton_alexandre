@@ -35,17 +35,19 @@
                 <td>{{ u.firstName }}</td>
                 <td class="col-lieu">{{ u.email }}</td>
                 <td class="row-actions">
-                  <button
-                    type="button"
-                    class="btn btn-icon"
-                    (click)="toDelete.set(u)"
-                    [attr.aria-label]="'Supprimer ' + u.login"
-                    title="Supprimer"
-                  >
-                    <span class="btn-inner"
-                      ><i class="pixelart-icons-font-trash icon" aria-hidden="true"></i
-                    ></span>
-                  </button>
+                  @if (u.id === currentUser()?.id) {
+                    <button
+                      type="button"
+                      class="btn btn-icon"
+                      (click)="toDelete.set(u)"
+                      aria-label="Supprimer mon compte"
+                      title="Supprimer mon compte"
+                    >
+                      <span class="btn-inner"
+                        ><i class="pixelart-icons-font-trash icon" aria-hidden="true"></i
+                      ></span>
+                    </button>
+                  }
                 </td>
               </tr>
             } @empty {
@@ -73,8 +75,8 @@
 
 @if (toDelete(); as user) {
   <app-confirm-box
-    heading="Supprimer l'utilisateur"
-    [message]="'Voulez-vous vraiment supprimer « ' + user.login + ' » ?'"
+    heading="Supprimer mon compte"
+    [message]="'Voulez-vous vraiment supprimer votre compte « ' + user.login + ' » ?'"
     [busy]="deleting()"
     (confirmed)="confirmDelete()"
     (cancelled)="toDelete.set(null)"

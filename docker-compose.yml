@@ -23,6 +23,7 @@ services:
     environment:
       DATABASE_URL: postgres://pollution_user:pollution_local@db:5432/pollution_db
       DB_SSL: "false"
+      JWT_SECRET: secret_local_uniquement
     ports:
       - "127.0.0.1:${API_PORT:-3000}:3000"
     depends_on:
