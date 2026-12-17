@@ -1,0 +1,83 @@
+:host {
+  display: block;
+  width: min(720px, 100%);
+}
+app-window {
+  width: 100%;
+}
+
+.screen {
+  position: relative;
+  border: 2px solid var(--dark);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  image-rendering: pixelated;
+  /* Un appui fait voler l'oiseau, sans défilement ni zoom de la page. */
+  touch-action: none;
+  user-select: none;
+}
+canvas:focus-visible {
+  outline: 1px dotted var(--light);
+  outline-offset: -4px;
+}
+
+.result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 90%;
+  padding: 10px 14px;
+  text-align: center;
+  background: var(--face);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    inset -1px -1px var(--dark),
+    inset 1px 1px var(--light),
+    inset -2px -2px var(--mid),
+    4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+.result p {
+  margin: 0 0 8px;
+}
+
+.score,
+.hint {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  color: var(--light);
+  text-shadow: 2px 2px 0 var(--dark);
+  text-align: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.score {
+  top: 8px;
+  font-size: 48px;
+  line-height: 1;
+}
+.hint {
+  top: 18%;
+  width: 90%;
+  font-size: 26px;
+}
+
+.help {
+  margin: 6px 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

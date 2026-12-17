@@ -31,5 +31,9 @@ export const routes: Routes = [
     loadComponent: () => import('./login-form/login-form').then((m) => m.LoginForm),
     title: 'Connexion',
   },
-  { path: '**', redirectTo: 'pollutions' },
+  {
+    path: '**',
+    loadComponent: () => import('./not-found/not-found').then((m) => m.NotFound),
+    title: 'Page introuvable',
+  },
 ];

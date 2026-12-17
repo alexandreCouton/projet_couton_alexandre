@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth.guard';
+import { numericIdGuard } from './guards/numeric-id.guard';
 
 export const POLLUTION_ROUTES: Routes = [
   {
@@ -16,12 +17,14 @@ export const POLLUTION_ROUTES: Routes = [
   },
   {
     path: ':id',
+    canMatch: [numericIdGuard],
     loadComponent: () =>
       import('./pollution-detail/pollution-detail').then((m) => m.PollutionDetail),
     title: 'Détail pollution',
   },
   {
     path: ':id/edit',
+    canMatch: [numericIdGuard],
     canActivate: [authGuard],
     loadComponent: () => import('./pollution-form/pollution-form').then((m) => m.PollutionForm),
     title: 'Modifier pollution',
