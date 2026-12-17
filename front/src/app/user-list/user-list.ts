@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 import { User } from '../models/user.model';
@@ -22,7 +22,7 @@ const NOT_FOUND = 'Utilisateur introuvable (il a peut-être été supprimé).';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-user-list',
-  imports: [RouterLink, AppWindow, ConfirmBox],
+  imports: [AppWindow, ConfirmBox],
   templateUrl: './user-list.html',
   // Même présentation en tableau que la liste des pollutions
   styleUrl: '../pollution-list/pollution-list.css',

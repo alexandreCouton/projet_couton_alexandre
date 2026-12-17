@@ -21,6 +21,7 @@ export const routes: Routes = [
   },
   {
     path: 'signup',
+    canActivate: [guestGuard],
     loadComponent: () => import('./signup-form/signup-form').then((m) => m.SignupForm),
     title: 'Inscription',
   },

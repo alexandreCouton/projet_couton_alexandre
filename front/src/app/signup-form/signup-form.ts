@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { User } from '../models/user.model';
 import { UserService } from '../services/user.service';
@@ -21,7 +22,7 @@ export interface SignupModel {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-signup-form',
-  imports: [FormsModule, PasswordMatchDirective, AppWindow, DraggableDirective],
+  imports: [FormsModule, RouterLink, PasswordMatchDirective, AppWindow, DraggableDirective],
   templateUrl: './signup-form.html',
   styleUrl: './signup-form.css',
 })
