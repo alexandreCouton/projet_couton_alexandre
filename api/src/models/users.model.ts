@@ -30,7 +30,6 @@ export default function defineUsers(sequelize: Sequelize): UserModel {
       login: {
         type: DataTypes.STRING,
         allowNull: false,
-        unique: true,
         validate: { notEmpty: true }
       },
       password: {
@@ -50,14 +49,19 @@ export default function defineUsers(sequelize: Sequelize): UserModel {
       email: {
         type: DataTypes.STRING,
         allowNull: false,
-        unique: true,
         validate: { isEmail: true }
       }
     },
     {
       tableName: "users",
       freezeTableName: true,
-      timestamps: false
+      timestamps: false,
+      // Index nommés plutôt que `unique: true` sur les colonnes : avec sync({ alter: true }),
+      // Sequelize ajouterait sinon une contrainte en double à chaque démarrage.
+      indexes: [
+        { name: "users_login_key", unique: true, fields: ["login"] },
+        { name: "users_email_key", unique: true, fields: ["email"] }
+      ]
     }
   );
 }

@@ -1,0 +1,59 @@
+:host {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.code {
+  position: relative;
+  width: max-content;
+  margin: 24px auto 0;
+  font-size: 130px;
+  line-height: 0.8;
+  color: var(--title-a);
+  text-shadow: 4px 4px 0 var(--mid);
+}
+/* Perché sur le dernier 4. */
+.bird {
+  position: absolute;
+  top: -22px;
+  right: 2px;
+  width: 44px;
+  padding: 2px;
+  border: none;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+.bird svg {
+  width: 100%;
+}
+.bird:focus-visible {
+  outline: 1px dotted var(--dark);
+}
+
+h2 {
+  margin: 16px 0 6px;
+  font-size: 26px;
+  font-weight: normal;
+  text-align: center;
+}
+p {
+  margin: 0 0 12px;
+  text-align: center;
+  word-break: break-word;
+}
+a.btn {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bird:hover svg {
+    animation: hop 0.4s steps(2) infinite;
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-6px);
+  }
+}

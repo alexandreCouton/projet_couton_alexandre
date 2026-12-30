@@ -18,11 +18,6 @@
       ><i class="pixelart-icons-font-plus icon" aria-hidden="true"></i> Déclarer</span
     >
   </a>
-  <a class="btn task" routerLink="/signup" routerLinkActive="active">
-    <span class="btn-inner"
-      ><i class="pixelart-icons-font-user-plus icon" aria-hidden="true"></i> Inscription</span
-    >
-  </a>
   <a class="btn task" routerLink="/users" routerLinkActive="active">
     <span class="btn-inner"
       ><i class="pixelart-icons-font-users icon" aria-hidden="true"></i> Utilisateurs</span
@@ -37,6 +32,11 @@
       >
     </button>
   } @else {
+    <a class="btn task" routerLink="/signup" routerLinkActive="active">
+      <span class="btn-inner"
+        ><i class="pixelart-icons-font-user-plus icon" aria-hidden="true"></i> Inscription</span
+      >
+    </a>
     <a class="btn task" routerLink="/login" routerLinkActive="active">
       <span class="btn-inner"
         ><i class="pixelart-icons-font-login icon" aria-hidden="true"></i> Connexion</span

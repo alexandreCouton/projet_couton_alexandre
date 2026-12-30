@@ -1,11 +1,7 @@
-export interface UserProfile {
-  id: number;
-  email: string;
-  nom: string;
-  role: string;
-}
+import { User } from '../../models/user.model';
 
 export interface AuthStateModel {
-  user: UserProfile | null;
-  isAuthenticated: boolean;
+  user: User | null;
+  accessToken: string | null;
+  refreshToken: string | null;
 }

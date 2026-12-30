@@ -7,7 +7,7 @@ export interface SignupRequest {
 }
 
 export interface LoginRequest {
-  login: string;
+  email: string;
   password: string;
 }
 
@@ -17,4 +17,10 @@ export interface User {
   lastName: string;
   firstName: string;
   email: string;
+}
+
+export interface LoginResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: User;
 }

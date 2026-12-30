@@ -1,13 +1,15 @@
 import { Application, Router } from "express";
 import userController from "../controllers/user.controllers";
+import { authenticateJWT, requireSelf } from "../middlewares/auth.middleware";
 
 export default (app: Application): void => {
   const router = Router();
 
-  router.get("/", userController.getAll);
   router.post("/", userController.create);
-  router.post("/login", userController.login);
-  router.delete("/:id(\\d+)", userController.remove);
+
+  router.get("/", authenticateJWT, userController.getAll);
+  router.put("/:id(\\d+)", authenticateJWT, requireSelf, userController.update);
+  router.delete("/:id(\\d+)", authenticateJWT, requireSelf, userController.remove);
 
   app.use("/api/users", router);
 };

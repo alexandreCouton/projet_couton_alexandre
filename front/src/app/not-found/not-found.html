@@ -1,0 +1,50 @@
+@if (playing()) {
+  <app-flappy-bird (quit)="quitGame()" />
+} @else {
+  <app-window
+    heading="ERREUR_404.EXE — Page introuvable"
+    icon="warning-diamond"
+    [menu]="false"
+    closeLink="/pollutions"
+  >
+    <div class="body">
+      <div class="code">
+        <span aria-hidden="true">404</span>
+        <button
+          type="button"
+          #bird
+          class="bird"
+          aria-label="Oiseau en colère"
+          (click)="playing.set(true)"
+        >
+          <svg [attr.viewBox]="birdViewBox" shape-rendering="crispEdges" aria-hidden="true">
+            @for (pixel of birdPixels; track $index) {
+              <rect
+                [attr.x]="pixel.x"
+                [attr.y]="pixel.y"
+                [attr.fill]="pixel.color"
+                width="1"
+                height="1"
+              />
+            }
+          </svg>
+        </button>
+      </div>
+
+      <h2>Cette page s'est évaporée dans la nature</h2>
+      <p>
+        Aucun relevé à l'adresse <strong>{{ path() }}</strong>. Elle a été déplacée, recyclée, ou
+        n'a jamais existé.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-default" routerLink="/pollutions">
+          <span class="btn-inner">&lt; Retour aux pollutions</span>
+        </a>
+      </div>
+    </div>
+
+    <span status class="status-cell grow">Un oiseau du coin a l'air très énervé…</span>
+    <span status class="status-cell">ERREUR 404</span>
+  </app-window>
+}

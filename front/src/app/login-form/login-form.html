@@ -12,22 +12,23 @@
       </legend>
 
       <div class="row">
-        <label for="login"><u>L</u>ogin :</label>
+        <label for="email"><u>E</u>mail :</label>
         <input
-          id="login"
-          name="login"
-          type="text"
-          [(ngModel)]="model.login"
-          #login="ngModel"
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="model.email"
+          #email="ngModel"
           required
+          email
           autocomplete="username"
-          accesskey="l"
+          accesskey="e"
         />
       </div>
-      @if (login.invalid && login.touched) {
+      @if (email.invalid && email.touched) {
         <p class="error">
-          <i class="pixelart-icons-font-warning-diamond icon" aria-hidden="true"></i> Le login est
-          requis.
+          <i class="pixelart-icons-font-warning-diamond icon" aria-hidden="true"></i>
+          {{ email.hasError('required') ? "L'email est requis." : "Format d'email invalide." }}
         </p>
       }
 
@@ -60,7 +61,7 @@
 
     <div class="actions">
       <button type="submit" class="btn btn-default" [disabled]="loading()">
-        <span class="btn-inner">{{ loading() ? 'Connexion…' : 'OK' }}</span>
+        <span class="btn-inner">{{ loading() ? 'Connexion…' : 'Login' }}</span>
       </button>
     </div>
   </form>

@@ -10,12 +10,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
-import { UserService } from '../services/user.service';
+import { AuthService } from '../services/auth.service';
 import { AppWindow } from '../shared/app-window/app-window';
 import { describeHttpError } from '../shared/http-error';
-import { Login } from '../store/auth/auth.actions';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,15 +23,14 @@ import { Login } from '../store/auth/auth.actions';
   styleUrl: '../signup-form/signup-form.css',
 })
 export class LoginForm {
-  private readonly userService = inject(UserService);
-  private readonly store = inject(Store);
+  private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   /** Page demandée avant la redirection par `authGuard` (paramètre de requête). */
   readonly returnUrl = input<string>();
 
-  protected readonly model = { login: '', password: '' };
+  protected readonly model = { email: '', password: '' };
   protected readonly loading = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
 
@@ -50,22 +47,18 @@ export class LoginForm {
     }
     this.loading.set(true);
     this.errorMessage.set(null);
-    this.userService
+    this.authService
       .login(this.model)
       .pipe(
         finalize(() => this.loading.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        // Connexion réussie : on enregistre le profil dans le store NGXS.
-        next: (user) =>
-          this.store
-            .dispatch(new Login({ email: user.email, nom: `${user.firstName} ${user.lastName}` }))
-            .subscribe(() => this.router.navigateByUrl(this.target())),
+        next: () => this.router.navigateByUrl(this.target()),
         error: (err: HttpErrorResponse) =>
           this.errorMessage.set(
             err.status === 401
-              ? 'Login ou mot de passe incorrect.'
+              ? 'Email ou mot de passe incorrect.'
               : describeHttpError(err, 'la connexion'),
           ),
       });

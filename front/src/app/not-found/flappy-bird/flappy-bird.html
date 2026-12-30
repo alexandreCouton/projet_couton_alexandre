@@ -1,0 +1,69 @@
+<app-window
+  heading="FLAPPY_BIRD.EXE — Alerte pollution"
+  icon="gamepad"
+  [menu]="false"
+  closeLink="/pollutions"
+>
+  <div class="body">
+    <div class="screen">
+      <canvas
+        #canvas
+        tabindex="0"
+        role="application"
+        aria-label="Flappy Bird : espace pour battre des ailes"
+        [width]="world.width"
+        [height]="world.height"
+        (pointerdown)="onPointerDown($event)"
+        (keydown)="onKeydown($event)"
+      ></canvas>
+
+      @if (phase() === 'ready') {
+        <p class="hint">Cliquez ou appuyez sur Espace pour voler</p>
+      } @else {
+        <span class="score" aria-hidden="true">{{ score() }}</span>
+      }
+
+      @if (phase() === 'lost') {
+        <div class="result">
+          <p>L'oiseau a percuté la pollution…</p>
+          <p>
+            @if (isRecord()) {
+              <i class="pixelart-icons-font-trophy icon" aria-hidden="true"></i> Nouveau record :
+              {{ score() }} !
+            } @else {
+              Score : {{ score() }}
+            }
+          </p>
+          <button
+            #resultButton
+            type="button"
+            class="btn btn-default"
+            (click)="restart()"
+            (keydown)="ignoreHeldKey($event)"
+          >
+            <span class="btn-inner">Rejouer</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <p class="help">
+      Passez entre les cheminées et les tuyaux toxiques : chaque obstacle franchi nettoie le ciel.
+    </p>
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="quit.emit()">
+        <span class="btn-inner">&lt; Quitter le jeu</span>
+      </button>
+    </div>
+  </div>
+
+  <span status class="status-cell grow">Score : {{ score() }}</span>
+  <span status class="status-cell">Record : {{ best() }}</span>
+</app-window>
+
+<p class="visually-hidden" aria-live="polite">
+  @if (phase() === 'lost') {
+    Partie terminée. Score : {{ score() }}. Record : {{ best() }}.
+  }
+</p>

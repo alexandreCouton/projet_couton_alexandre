@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { map, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { LoginRequest, SignupRequest, User } from '../models/user.model';
+import { SignupRequest, User } from '../models/user.model';
 import { Logout } from '../store/auth/auth.actions';
 import { AuthState } from '../store/auth/auth.state';
 
@@ -27,14 +27,10 @@ export class UserService {
   delete(user: User): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${user.id}`).pipe(
       tap(() => {
-        if (this.store.selectSnapshot(AuthState.user)?.email === user.email) {
+        if (this.store.selectSnapshot(AuthState.user)?.id === user.id) {
           this.store.dispatch(new Logout());
         }
       }),
     );
-  }
-
-  login(request: LoginRequest): Observable<User> {
-    return this.http.post<User>(`${this.baseUrl}/login`, request);
   }
 }

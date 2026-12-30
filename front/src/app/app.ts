@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { Logout } from './store/auth/auth.actions';
+import { AuthService } from './services/auth.service';
 import { AuthState } from './store/auth/auth.state';
 import { FavoritesState } from './store/favorites/favorites.state';
 import { ToastOutlet } from './shared/toast/toast-outlet';
@@ -17,6 +17,7 @@ import { WindowManager } from './shared/window-manager.service';
 export class App {
   protected readonly windowManager = inject(WindowManager);
   private readonly store = inject(Store);
+  private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
   protected readonly isAuthenticated = this.store.selectSignal(AuthState.isAuthenticated);
@@ -24,6 +25,7 @@ export class App {
   protected readonly favoritesCount = this.store.selectSignal(FavoritesState.countFavorites);
 
   protected logout(): void {
-    this.store.dispatch(new Logout()).subscribe(() => this.router.navigateByUrl('/pollutions'));
+    this.authService.logout();
+    this.router.navigateByUrl('/pollutions');
   }
 }
